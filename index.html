@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>صيدلية الدكتور محمد فتحي رضوان | عروض ومنتجات العناية والأدوية</title>
   <meta name="description" content="المتجر الرسمي لصيدلية الدكتور محمد فتحي رضوان - أفضل عروض منتجات العناية بالبشرة والشعر والمستلزمات الطبية والأدوية مع خدمة التوصيل السريع." />
-  <meta name="keywords" content="صيدلية الدكتور محمد فتحي رضوان, صيدلية محمد فتحي رضوان, عروض صيدليات, عناية بالبشرة, توصيل أدوية, المطرية الدقهلية" />
+  <meta name="keywords" content="صيدلية الدكتور محمد فتحي رضوان, صيدلية محمد فتحي رضوان, عروض صيدليات, عناية بالبشرة, الصحة, الجمال, توصيل أدوية, المطرية الدقهلية" />
   <meta name="robots" content="index, follow" />
+  <link id="dynamicFavicon" rel="icon" href="https://cdn-icons-png.flaticon.com/512/4320/4320371.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/4320/4320371.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -33,7 +35,7 @@
       font-weight: 700;
       overflow: hidden;
       white-space: nowrap;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
     .ticker-text {
       display: inline-block;
@@ -65,10 +67,10 @@
     }
     .brand-box { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 46px; height: 46px; border-radius: 50%;
-      object-fit: cover; border: 2px solid var(--gold); background: #fff;
+      width: 48px; height: 48px; border-radius: 50%;
+      object-fit: contain; border: 2px solid var(--gold); background: #fff; padding: 2px;
     }
-    .brand-title h1 { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .brand-title h1 { font-size: 16px; font-weight: 800; line-height: 1.25; }
     .brand-title span { font-size: 11px; color: var(--gold); }
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
@@ -90,11 +92,27 @@
       border: none; outline: none; font-size: 14px; background: #fff;
     }
 
+    /* Custom Note / Dhikr Box */
+    .custom-note-banner {
+      display: none;
+      background: linear-gradient(135deg, #fff8e7, #fff1d6);
+      border: 1.5px solid var(--gold);
+      color: var(--burgundy-dark);
+      padding: 11px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.16);
+    }
+    .custom-note-banner.visible { display: block; }
+
     /* Slider */
     .container { max-width: 1200px; margin: auto; padding: 14px; }
     .banner-slider {
       position: relative; border-radius: 16px; overflow: hidden;
-      height: 190px; background: var(--burgundy-light);
+      height: 195px; background: var(--burgundy-light);
       box-shadow: 0 6px 16px rgba(92,10,30,0.15);
     }
     .banner-slide {
@@ -103,7 +121,7 @@
     .banner-slide.active { display: block; animation: fadeIn 0.5s; }
     @keyframes fadeIn { from {opacity: 0.4;} to {opacity: 1;} }
 
-    /* Brands / Categories Strip */
+    /* Categories Strip */
     .section-title {
       font-size: 18px; font-weight: 800; color: var(--burgundy);
       margin: 20px 0 12px; display: flex; align-items: center; justify-content: space-between;
@@ -138,8 +156,14 @@
       background: var(--danger); color: #fff; font-size: 12px; font-weight: 800;
       padding: 3px 9px; border-radius: 8px; z-index: 2;
     }
+    .product-img-wrap {
+      width: 100%; height: 165px; background: #ffffff;
+      border-bottom: 1px solid #f4eaed;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px;
+    }
     .product-img {
-      width: 100%; height: 155px; object-fit: cover; background: #faf6f7;
+      width: 100%; height: 100%; object-fit: contain;
     }
     .product-info { padding: 10px; flex-grow: 1; display: flex; flex-direction: column; }
     .product-brand { font-size: 11px; color: var(--burgundy-light); font-weight: 700; }
@@ -283,11 +307,14 @@
   </header>
 
   <div class="container">
+    <!-- Custom Note / Dhikr Banner -->
+    <div class="custom-note-banner" id="customNoteDisplay"></div>
+
     <!-- Banners Slider -->
     <div class="banner-slider" id="bannerSlider"></div>
 
-    <!-- Categories / Brands -->
-    <div class="section-title">الأقسام والبراندات</div>
+    <!-- Categories -->
+    <div class="section-title">الأقسام</div>
     <div class="brands-strip" id="brandsStrip"></div>
 
     <!-- Products -->
@@ -336,14 +363,20 @@
 
       <!-- General Settings -->
       <div class="admin-group">
-        <h3>1. الإعدادات العامة والشعار والأرقام</h3>
+        <h3>1. الإعدادات العامة والشعار والرسائل والأرقام</h3>
         <label>نص الشريط المتحرك فوق:</label>
         <input type="text" id="admTicker" class="form-input">
-        <label>رابط صورة الشعار (Logo) أو ارفع صورة من جهازك:</label>
+
+        <label>رسالة / ذكر / تنويه مخصص يظهر داخل الموقع (مثلاً: النهاردة الجمعة ابدأ يومك بذكر الله):</label>
+        <input type="text" id="admCustomNote" class="form-input" placeholder="اكتب الرسالة هنا أو اتركها فارغة لإخفائها">
+
+        <label>شعار / أيقونة الصيدلية (تظهر في الهيدر وأيقونة التطبيق/الموقع):</label>
         <input type="text" id="admLogo" class="form-input" placeholder="رابط الصورة">
         <input type="file" accept="image/*" onchange="uploadImage(this, 'admLogo')" class="form-input">
+
         <label>رقم واتساب استقبال الطلبات:</label>
         <input type="text" id="admPhone" class="form-input" placeholder="01005775410">
+
         <label>روابط السوشيال ميديا (اترك الخانة فارغة لإخفائها):</label>
         <input type="text" id="admFb" class="form-input" placeholder="رابط فيسبوك">
         <input type="text" id="admTiktok" class="form-input" placeholder="رابط تيك توك">
@@ -352,9 +385,17 @@
         <button class="save-btn" onclick="saveGeneralSettings()">حفظ الإعدادات العامة ✅</button>
       </div>
 
+      <!-- Categories Management -->
+      <div class="admin-group">
+        <h3>2. إدارة الأقسام (مثل: الصحة، الجمال، العناية بالبشرة...)</h3>
+        <input type="text" id="newCategoryName" class="form-input" placeholder="اسم القسم الجديد (مثلاً: الصحة أو الجمال)">
+        <button class="save-btn" onclick="addCategory()">إضافة قسم ➕</button>
+        <div id="adminCategoriesList" style="margin-top:8px;"></div>
+      </div>
+
       <!-- Banners Management -->
       <div class="admin-group">
-        <h3>2. صور البانر المتحرك</h3>
+        <h3>3. صور البانر المتحرك</h3>
         <input type="text" id="newBannerUrl" class="form-input" placeholder="رابط صورة البانر">
         <input type="file" accept="image/*" onchange="uploadImage(this, 'newBannerUrl')" class="form-input">
         <button class="save-btn" onclick="addBanner()">إضافة بانر ➕</button>
@@ -363,9 +404,13 @@
 
       <!-- Products Management -->
       <div class="admin-group">
-        <h3>3. إضافة / إدارة المنتجات والعروض</h3>
+        <h3>4. إضافة / إدارة المنتجات والعروض</h3>
         <input type="text" id="pName" class="form-input" placeholder="اسم المنتج">
-        <input type="text" id="pBrand" class="form-input" placeholder="القسم أو البراند (مثلاً: عناية بالبشرة)">
+        <label style="font-size:12px;font-weight:700;color:var(--burgundy);">اختر القسم أو اكتب اسم قسم/براند:</label>
+        <select id="pCategorySelect" class="form-input" onchange="document.getElementById('pBrand').value = this.value">
+          <option value="">-- اختر من الأقسام المضافة --</option>
+        </select>
+        <input type="text" id="pBrand" class="form-input" placeholder="اسم القسم أو البراند (مثلاً: الصحة، الجمال)">
         <input type="text" id="pImg" class="form-input" placeholder="رابط صورة المنتج أو اختر صورة">
         <input type="file" accept="image/*" onchange="uploadImage(this, 'pImg')" class="form-input">
         <div style="display:flex;gap:8px;">
@@ -387,9 +432,11 @@
 
     let appData = {
       ticker: "مرحباً بكم في صيدلية الدكتور محمد فتحي رضوان - خصومات قوية وتوصيل سريع لجميع الطلبات!",
+      customNote: "النهاردة الجمعة.. ابدأ يومك بذكر الله والصلاة على النبي ﷺ",
       logo: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png",
       orderPhone: "01005775410",
       socials: { fb: "", tiktok: "", tg: "", insta: "" },
+      categories: ["الصحة", "الجمال", "عناية بالبشرة"],
       banners: [
         "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
         "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=80"
@@ -424,6 +471,8 @@
             if (!appData.banners) appData.banners = [];
             if (!appData.products) appData.products = [];
             if (!appData.socials) appData.socials = {};
+            if (!appData.categories) appData.categories = ["الصحة", "الجمال"];
+            if (typeof appData.customNote !== "string") appData.customNote = "";
           }
         } catch (e) { console.log("Using default data"); }
       }
@@ -446,18 +495,45 @@
     }
 
     function applyDataToUI() {
-      document.getElementById("tickerDisplay").innerText = appData.ticker;
-      document.getElementById("logoDisplay").src = appData.logo;
+      document.getElementById("tickerDisplay").innerText = appData.ticker || "";
+
+      const logoUrl = appData.logo || "https://cdn-icons-png.flaticon.com/512/4320/4320371.png";
+      document.getElementById("logoDisplay").src = logoUrl;
+      document.getElementById("dynamicFavicon").href = logoUrl;
+      document.getElementById("dynamicAppleIcon").href = logoUrl;
+
+      const noteBox = document.getElementById("customNoteDisplay");
+      const noteText = (appData.customNote || "").trim();
+      if (noteText) {
+        noteBox.innerText = noteText;
+        noteBox.classList.add("visible");
+      } else {
+        noteBox.innerText = "";
+        noteBox.classList.remove("visible");
+      }
 
       const slider = document.getElementById("bannerSlider");
       slider.innerHTML = appData.banners.map((b, i) =>
         `<img src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}">`
       ).join("");
 
-      const brands = ["الكل", ...new Set(appData.products.map(p => p.brand).filter(Boolean))];
-      document.getElementById("brandsStrip").innerHTML = brands.map(b =>
-        `<div class="brand-chip ${selectedBrand === b ? 'active' : ''}" onclick="selectBrand('${b}')">${b}</div>`
+      const allCats = [
+        ...(appData.categories || []),
+        ...appData.products.map(p => p.brand).filter(Boolean)
+      ];
+      const uniqueCats = ["الكل", ...new Set(allCats.filter(Boolean))];
+      if (!uniqueCats.includes(selectedBrand)) selectedBrand = "الكل";
+
+      document.getElementById("brandsStrip").innerHTML = uniqueCats.map(b =>
+        `<div class="brand-chip ${selectedBrand === b ? 'active' : ''}" onclick="selectBrand('${b.replace(/'/g, "\\'")}')">${b}</div>`
       ).join("");
+
+      const catSelect = document.getElementById("pCategorySelect");
+      if (catSelect) {
+        const list = [...new Set(appData.categories || [])];
+        catSelect.innerHTML = `<option value="">-- اختر من الأقسام المضافة --</option>` +
+          list.map(c => `<option value="${c}">${c}</option>`).join("");
+      }
 
       const s = appData.socials;
       let socialHTML = "";
@@ -498,7 +574,9 @@
         return `
           <div class="product-card">
             ${discountHTML}
-            <img src="${p.img}" class="product-img" alt="${p.name}">
+            <div class="product-img-wrap">
+              <img src="${p.img}" class="product-img" alt="${p.name}">
+            </div>
             <div class="product-info">
               <div class="product-brand">${p.brand || ''}</div>
               <div class="product-name">${p.name}</div>
@@ -605,9 +683,10 @@
     function openAdmin() {
       const pass = prompt("أدخل كلمة مرور الإدارة:");
       if (pass !== "admin.com") return alert("كلمة المرور غير صحيحة!");
-      document.getElementById("admTicker").value = appData.ticker;
-      document.getElementById("admLogo").value = appData.logo;
-      document.getElementById("admPhone").value = appData.orderPhone;
+      document.getElementById("admTicker").value = appData.ticker || "";
+      document.getElementById("admCustomNote").value = appData.customNote || "";
+      document.getElementById("admLogo").value = appData.logo || "";
+      document.getElementById("admPhone").value = appData.orderPhone || "";
       document.getElementById("admFb").value = appData.socials.fb || "";
       document.getElementById("admTiktok").value = appData.socials.tiktok || "";
       document.getElementById("admTg").value = appData.socials.tg || "";
@@ -627,6 +706,7 @@
 
     function saveGeneralSettings() {
       appData.ticker = document.getElementById("admTicker").value;
+      appData.customNote = document.getElementById("admCustomNote").value;
       appData.logo = document.getElementById("admLogo").value;
       appData.orderPhone = document.getElementById("admPhone").value;
       appData.socials = {
@@ -635,6 +715,16 @@
         tg: document.getElementById("admTg").value,
         insta: document.getElementById("admInsta").value
       };
+      syncToCloud();
+    }
+
+    function addCategory() {
+      const name = document.getElementById("newCategoryName").value.trim();
+      if (!name) return;
+      if (!appData.categories) appData.categories = [];
+      if (!appData.categories.includes(name)) appData.categories.push(name);
+      document.getElementById("newCategoryName").value = "";
+      renderAdminLists();
       syncToCloud();
     }
 
@@ -669,6 +759,13 @@
     }
 
     function renderAdminLists() {
+      document.getElementById("adminCategoriesList").innerHTML = (appData.categories || []).map((c, i) => `
+        <div class="item-row">
+          <span>${c}</span>
+          <button class="del-btn" onclick="appData.categories.splice(${i},1);renderAdminLists();syncToCloud()">حذف</button>
+        </div>
+      `).join("");
+
       document.getElementById("adminBannersList").innerHTML = appData.banners.map((b, i) => `
         <div class="item-row">
           <span>بانر رقم ${i + 1}</span>
