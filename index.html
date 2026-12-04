@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيدلية الدكتور محمد فتحي رضوان | عروض ومنتجات العناية والأدوية</title>
+  <meta name="description" content="المتجر الرسمي لصيدلية الدكتور محمد فتحي رضوان - أفضل عروض منتجات العناية بالبشرة والشعر والمستلزمات الطبية والأدوية مع خدمة التوصيل السريع." />
+  <meta name="keywords" content="صيدلية الدكتور محمد فتحي رضوان, صيدلية محمد فتحي رضوان, عروض صيدليات, عناية بالبشرة, توصيل أدوية, المطرية الدقهلية" />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #5c0a1e;
+      --burgundy-dark: #3d0513;
+      --burgundy-light: #80132e;
+      --gold: #d4af37;
+      --bg: #f8f5f6;
+      --white: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --danger: #d90429;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* Top Marquee */
+    .top-ticker {
+      background: var(--burgundy-dark);
+      color: #fff;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 18s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Header */
+    header {
+      background: var(--burgundy);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 10px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold); background: #fff;
+    }
+    .brand-title h1 { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .brand-title span { font-size: 11px; color: var(--gold); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.12); border: none; color: #fff;
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+      position: relative; font-size: 18px; display: flex; align-items: center; justify-content: center;
+    }
+    .cart-badge {
+      position: absolute; top: -5px; right: -5px;
+      background: var(--gold); color: var(--burgundy-dark);
+      font-size: 11px; font-weight: 800; width: 20px; height: 20px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .search-bar {
+      max-width: 1200px; margin: 10px auto 0; position: relative;
+    }
+    .search-bar input {
+      width: 100%; padding: 10px 16px; border-radius: 25px;
+      border: none; outline: none; font-size: 14px; background: #fff;
+    }
+
+    /* Slider */
+    .container { max-width: 1200px; margin: auto; padding: 14px; }
+    .banner-slider {
+      position: relative; border-radius: 16px; overflow: hidden;
+      height: 190px; background: var(--burgundy-light);
+      box-shadow: 0 6px 16px rgba(92,10,30,0.15);
+    }
+    .banner-slide {
+      width: 100%; height: 100%; object-fit: cover; display: none;
+    }
+    .banner-slide.active { display: block; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from {opacity: 0.4;} to {opacity: 1;} }
+
+    /* Brands / Categories Strip */
+    .section-title {
+      font-size: 18px; font-weight: 800; color: var(--burgundy);
+      margin: 20px 0 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brands-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .brands-strip::-webkit-scrollbar { display: none; }
+    .brand-chip {
+      background: #fff; border: 1.5px solid #e5d5d9; color: var(--burgundy);
+      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; transition: 0.2s;
+    }
+    .brand-chip.active, .brand-chip:hover {
+      background: var(--burgundy); color: #fff; border-color: var(--burgundy);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    @media (min-width: 768px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+    .product-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #f0e4e7;
+    }
+    .discount-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--danger); color: #fff; font-size: 12px; font-weight: 800;
+      padding: 3px 9px; border-radius: 8px; z-index: 2;
+    }
+    .product-img {
+      width: 100%; height: 155px; object-fit: cover; background: #faf6f7;
+    }
+    .product-info { padding: 10px; flex-grow: 1; display: flex; flex-direction: column; }
+    .product-brand { font-size: 11px; color: var(--burgundy-light); font-weight: 700; }
+    .product-name { font-size: 14px; font-weight: 700; margin: 3px 0 6px; line-height: 1.35; }
+    .price-row { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+    .new-price { font-size: 16px; font-weight: 800; color: var(--burgundy); }
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+    /* Optional Timer */
+    .timer-box {
+      background: #fff0f3; border: 1px dashed var(--burgundy-light);
+      color: var(--burgundy); font-size: 11px; font-weight: 800;
+      text-align: center; padding: 4px; border-radius: 8px; margin-top: 8px;
+    }
+
+    /* Qty & Add to Cart */
+    .card-actions { padding: 0 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .qty-control {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f5ecee; border-radius: 10px; padding: 4px 10px;
+    }
+    .qty-control button {
+      background: none; border: none; font-size: 18px; font-weight: 800;
+      color: var(--burgundy); cursor: pointer; width: 26px;
+    }
+    .qty-control span { font-weight: 700; font-size: 14px; }
+    .add-btn {
+      background: var(--burgundy); color: #fff; border: none;
+      padding: 9px; border-radius: 10px; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .add-btn:active { transform: scale(0.97); }
+
+    /* Slide-out Cart */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; z-index: 200; justify-content: flex-end;
+    }
+    .cart-overlay.open { display: flex; }
+    .cart-drawer {
+      width: 100%; max-width: 380px; background: #fff; height: 100%;
+      display: flex; flex-direction: column; padding: 16px;
+    }
+    .cart-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #eee; padding-bottom: 12px;
+    }
+    .cart-items { flex-grow: 1; overflow-y: auto; padding: 12px 0; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #f3f3f3; gap: 8px;
+    }
+    .cart-footer { border-top: 2px solid #f0e4e7; padding-top: 12px; }
+    .whatsapp-order-btn {
+      width: 100%; background: #25D366; color: #fff; border: none;
+      padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 800;
+      cursor: pointer; margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--burgundy-dark); color: #fff; padding: 28px 16px;
+      margin-top: 40px; text-align: center;
+    }
+    .social-links { display: flex; justify-content: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+    .social-btn {
+      background: rgba(255,255,255,0.12); color: #fff; text-decoration: none;
+      padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    }
+    .support-box {
+      background: rgba(255,255,255,0.07); padding: 12px; border-radius: 12px;
+      max-width: 450px; margin: 14px auto; font-size: 13px;
+    }
+    .support-box a { color: var(--gold); font-weight: 800; text-decoration: none; }
+    .admin-trigger {
+      margin-top: 16px; background: none; border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.6); padding: 5px 12px; border-radius: 8px;
+      font-size: 11px; cursor: pointer;
+    }
+
+    /* Admin Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; z-index: 300; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .admin-panel {
+      background: #fff; width: 100%; max-width: 650px; max-height: 90vh;
+      overflow-y: auto; border-radius: 18px; padding: 20px;
+    }
+    .admin-panel h2 { color: var(--burgundy); margin-bottom: 14px; }
+    .admin-group {
+      background: #faf6f7; padding: 14px; border-radius: 12px;
+      margin-bottom: 14px; border: 1px solid #ead8dc;
+    }
+    .admin-group h3 { font-size: 15px; color: var(--burgundy); margin-bottom: 10px; }
+    .form-input {
+      width: 100%; padding: 9px 12px; border: 1px solid #ccc;
+      border-radius: 8px; margin-bottom: 8px; font-size: 13px;
+    }
+    .save-btn {
+      background: var(--burgundy); color: #fff; border: none;
+      padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .del-btn {
+      background: var(--danger); color: #fff; border: none;
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    }
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; padding: 8px; border-radius: 8px; margin-top: 6px; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Moving Announcement -->
+  <div class="top-ticker">
+    <div class="ticker-text" id="tickerDisplay">مرحباً بكم في صيدلية الدكتور محمد فتحي رضوان - خصومات تصل إلى 50% وتوصيل سريع لباب البيت!</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="brand-box">
+        <img id="logoDisplay" class="brand-logo" src="https://cdn-icons-png.flaticon.com/512/4320/4320371.png" alt="شعار الصيدلية">
+        <div class="brand-title">
+          <h1>صيدلية الدكتور محمد فتحي رضوان</h1>
+          <span>ثقة • رعاية • توصيل سريع</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleCart()" title="سلة المشتريات">
+          🛒 <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="ابحث عن دواء، منتج عناية، أو براند..." oninput="renderProducts()">
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Banners Slider -->
+    <div class="banner-slider" id="bannerSlider"></div>
+
+    <!-- Categories / Brands -->
+    <div class="section-title">الأقسام والبراندات</div>
+    <div class="brands-strip" id="brandsStrip"></div>
+
+    <!-- Products -->
+    <div class="section-title">أقوى العروض والمنتجات</div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this) toggleCart()">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>سلة المشتريات 🛒</h3>
+        <button onclick="toggleCart()" style="border:none;background:none;font-size:20px;cursor:pointer;">✖</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;">
+          <span>الإجمالي:</span>
+          <span id="cartTotal">0 ج.م</span>
+        </div>
+        <input type="text" id="customerName" class="form-input" placeholder="الاسم بالكامل" style="margin-top:10px;">
+        <input type="text" id="customerAddress" class="form-input" placeholder="العنوان بالتفصيل">
+        <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">إتمام الطلب عبر واتساب 💬</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <h3>صيدلية الدكتور محمد فتحي رضوان</h3>
+    <div class="social-links" id="socialLinksDisplay"></div>
+    <div class="support-box">
+      في حالة وجود أي مشكلة في الموقع أو التطبيق، تواصل مع الدعم الفني عبر واتساب:<br>
+      <a href="https://wa.me/201033520518" target="_blank">01033520518 (اضغط هنا للمراسلة)</a>
+    </div>
+    <button class="admin-trigger" onclick="openAdmin()">⚙️ لوحة الإدارة</button>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal-bg" id="adminModal">
+    <div class="admin-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2>لوحة تحكم الصيدلية</h2>
+        <button onclick="closeAdmin()" style="border:none;background:none;font-size:20px;cursor:pointer;">✖</button>
+      </div>
+
+      <!-- General Settings -->
+      <div class="admin-group">
+        <h3>1. الإعدادات العامة والشعار والأرقام</h3>
+        <label>نص الشريط المتحرك فوق:</label>
+        <input type="text" id="admTicker" class="form-input">
+        <label>رابط صورة الشعار (Logo) أو ارفع صورة من جهازك:</label>
+        <input type="text" id="admLogo" class="form-input" placeholder="رابط الصورة">
+        <input type="file" accept="image/*" onchange="uploadImage(this, 'admLogo')" class="form-input">
+        <label>رقم واتساب استقبال الطلبات:</label>
+        <input type="text" id="admPhone" class="form-input" placeholder="01005775410">
+        <label>روابط السوشيال ميديا (اترك الخانة فارغة لإخفائها):</label>
+        <input type="text" id="admFb" class="form-input" placeholder="رابط فيسبوك">
+        <input type="text" id="admTiktok" class="form-input" placeholder="رابط تيك توك">
+        <input type="text" id="admTg" class="form-input" placeholder="رابط تليجرام">
+        <input type="text" id="admInsta" class="form-input" placeholder="رابط إنستجرام">
+        <button class="save-btn" onclick="saveGeneralSettings()">حفظ الإعدادات العامة ✅</button>
+      </div>
+
+      <!-- Banners Management -->
+      <div class="admin-group">
+        <h3>2. صور البانر المتحرك</h3>
+        <input type="text" id="newBannerUrl" class="form-input" placeholder="رابط صورة البانر">
+        <input type="file" accept="image/*" onchange="uploadImage(this, 'newBannerUrl')" class="form-input">
+        <button class="save-btn" onclick="addBanner()">إضافة بانر ➕</button>
+        <div id="adminBannersList"></div>
+      </div>
+
+      <!-- Products Management -->
+      <div class="admin-group">
+        <h3>3. إضافة / إدارة المنتجات والعروض</h3>
+        <input type="text" id="pName" class="form-input" placeholder="اسم المنتج">
+        <input type="text" id="pBrand" class="form-input" placeholder="القسم أو البراند (مثلاً: عناية بالبشرة)">
+        <input type="text" id="pImg" class="form-input" placeholder="رابط صورة المنتج أو اختر صورة">
+        <input type="file" accept="image/*" onchange="uploadImage(this, 'pImg')" class="form-input">
+        <div style="display:flex;gap:8px;">
+          <input type="number" id="pOldPrice" class="form-input" placeholder="السعر قبل الخصم (اختياري)">
+          <input type="number" id="pPrice" class="form-input" placeholder="السعر الحالي">
+        </div>
+        <label style="font-size:13px;display:block;margin:6px 0;">
+          <input type="checkbox" id="pHasTimer"> تفعيل مؤقت عرض تنازلي على هذا المنتج
+        </label>
+        <input type="datetime-local" id="pTimerEnd" class="form-input">
+        <button class="save-btn" onclick="addProduct()">إضافة المنتج للمتجر ➕</button>
+        <div id="adminProductsList" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_URL = "https://pharmacy-radwan-default-rtdb.firebaseio.com/";
+
+    let appData = {
+      ticker: "مرحباً بكم في صيدلية الدكتور محمد فتحي رضوان - خصومات قوية وتوصيل سريع لجميع الطلبات!",
+      logo: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png",
+      orderPhone: "01005775410",
+      socials: { fb: "", tiktok: "", tg: "", insta: "" },
+      banners: [
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=80"
+      ],
+      products: [
+        {
+          id: 1,
+          name: "غسول للبشرة الدهنية والمختلطة 200 مل",
+          brand: "عناية بالبشرة",
+          img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80",
+          oldPrice: 300,
+          price: 210,
+          hasTimer: true,
+          timerEnd: new Date(Date.now() + 86400000).toISOString()
+        }
+      ]
+    };
+
+    let selectedBrand = "الكل";
+    let cart = [];
+    let quantities = {};
+    let slideIndex = 0;
+
+    async function loadData() {
+      if (FIREBASE_URL.startsWith("http")) {
+        try {
+          const cleanUrl = FIREBASE_URL.replace(/\/$/, "") + "/storeData.json";
+          const res = await fetch(cleanUrl);
+          const remote = await res.json();
+          if (remote) {
+            appData = { ...appData, ...remote };
+            if (!appData.banners) appData.banners = [];
+            if (!appData.products) appData.products = [];
+            if (!appData.socials) appData.socials = {};
+          }
+        } catch (e) { console.log("Using default data"); }
+      }
+      applyDataToUI();
+    }
+
+    async function syncToCloud() {
+      applyDataToUI();
+      if (!FIREBASE_URL.startsWith("http")) {
+        alert("تم الحفظ محلياً.");
+        return;
+      }
+      const cleanUrl = FIREBASE_URL.replace(/\/$/, "") + "/storeData.json";
+      await fetch(cleanUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appData)
+      });
+      alert("تم الحفظ والتحديث عند جميع العملاء بنجاح! ✅");
+    }
+
+    function applyDataToUI() {
+      document.getElementById("tickerDisplay").innerText = appData.ticker;
+      document.getElementById("logoDisplay").src = appData.logo;
+
+      const slider = document.getElementById("bannerSlider");
+      slider.innerHTML = appData.banners.map((b, i) =>
+        `<img src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}">`
+      ).join("");
+
+      const brands = ["الكل", ...new Set(appData.products.map(p => p.brand).filter(Boolean))];
+      document.getElementById("brandsStrip").innerHTML = brands.map(b =>
+        `<div class="brand-chip ${selectedBrand === b ? 'active' : ''}" onclick="selectBrand('${b}')">${b}</div>`
+      ).join("");
+
+      const s = appData.socials;
+      let socialHTML = "";
+      if (s.fb) socialHTML += `<a href="${s.fb}" target="_blank" class="social-btn">فيسبوك</a>`;
+      if (s.tiktok) socialHTML += `<a href="${s.tiktok}" target="_blank" class="social-btn">تيك توك</a>`;
+      if (s.tg) socialHTML += `<a href="${s.tg}" target="_blank" class="social-btn">تليجرام</a>`;
+      if (s.insta) socialHTML += `<a href="${s.insta}" target="_blank" class="social-btn">إنستجرام</a>`;
+      document.getElementById("socialLinksDisplay").innerHTML = socialHTML;
+
+      renderProducts();
+    }
+
+    function selectBrand(b) {
+      selectedBrand = b;
+      applyDataToUI();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const filtered = appData.products.filter(p => {
+        const matchBrand = selectedBrand === "الكل" || p.brand === selectedBrand;
+        const matchSearch = p.name.toLowerCase().includes(q) || (p.brand && p.brand.toLowerCase().includes(q));
+        return matchBrand && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        if (!quantities[p.id]) quantities[p.id] = 1;
+        let discountHTML = "";
+        if (p.oldPrice && p.oldPrice > p.price) {
+          const pct = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+          discountHTML = `<div class="discount-badge">-${pct}%</div>`;
+        }
+        let timerHTML = "";
+        if (p.hasTimer && p.timerEnd) {
+          timerHTML = `<div class="timer-box" data-end="${p.timerEnd}">⏳ جاري حساب الوقت...</div>`;
+        }
+        return `
+          <div class="product-card">
+            ${discountHTML}
+            <img src="${p.img}" class="product-img" alt="${p.name}">
+            <div class="product-info">
+              <div class="product-brand">${p.brand || ''}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="price-row">
+                <span class="new-price">${p.price} ج.م</span>
+                ${p.oldPrice > p.price ? `<span class="old-price">${p.oldPrice} ج.م</span>` : ''}
+              </div>
+              ${timerHTML}
+            </div>
+            <div class="card-actions">
+              <div class="qty-control">
+                <button onclick="changeQty(${p.id}, -1)">-</button>
+                <span id="qty-${p.id}">${quantities[p.id]}</span>
+                <button onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})">أضف للسلة 🛒</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateTimers();
+    }
+
+    function changeQty(id, delta) {
+      quantities[id] = Math.max(1, (quantities[id] || 1) + delta);
+      document.getElementById(`qty-${id}`).innerText = quantities[id];
+    }
+
+    function addToCart(id) {
+      const prod = appData.products.find(p => p.id === id);
+      const qty = quantities[id] || 1;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += qty;
+      else cart.push({ ...prod, qty });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateCartUI() {
+      document.getElementById("cartCount").innerText = cart.reduce((s, i) => s + i.qty, 0);
+      const list = document.getElementById("cartItems");
+      let total = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br>
+              <small>${item.qty} × ${item.price} ج.م = ${item.qty * item.price} ج.م</small>
+            </div>
+            <button class="del-btn" onclick="cart.splice(${idx},1);updateCartUI()">حذف</button>
+          </div>
+        `;
+      }).join("") || "<p style='text-align:center;color:#888;margin-top:30px;'>السلة فارغة حالياً</p>";
+      document.getElementById("cartTotal").innerText = total + " ج.م";
+    }
+
+    function toggleCart(forceOpen) {
+      const el = document.getElementById("cartOverlay");
+      if (forceOpen === true) el.classList.add("open");
+      else el.classList.toggle("open");
+    }
+
+    function sendWhatsAppOrder() {
+      if (!cart.length) return alert("السلة فارغة!");
+      const name = document.getElementById("customerName").value.trim();
+      const addr = document.getElementById("customerAddress").value.trim();
+      if (!name || !addr) return alert("من فضلك اكتب الاسم والعنوان لإتمام الطلب.");
+
+      let msg = `*طلب جديد - صيدلية الدكتور محمد فتحي رضوان*\n`;
+      msg += `👤 الاسم: ${name}\n📍 العنوان: ${addr}\n------------------\n`;
+      let total = 0;
+      cart.forEach(i => {
+        msg += `• ${i.name} (الكمية: ${i.qty}) = ${i.price * i.qty} ج.م\n`;
+        total += i.price * i.qty;
+      });
+      msg += `------------------\n💰 *الإجمالي: ${total} ج.م*`;
+
+      let phone = appData.orderPhone.replace(/\D/g, "");
+      if (phone.startsWith("0")) phone = "2" + phone;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function updateTimers() {
+      document.querySelectorAll(".timer-box").forEach(el => {
+        const diff = new Date(el.dataset.end) - new Date();
+        if (diff <= 0) { el.innerText = "انتهى وقت العرض"; return; }
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.innerText = `⏳ ينتهي خلال: ${h}س : ${m}د : ${s}ث`;
+      });
+    }
+    setInterval(updateTimers, 1000);
+    setInterval(() => {
+      const slides = document.querySelectorAll(".banner-slide");
+      if (slides.length > 1) {
+        slides[slideIndex].classList.remove("active");
+        slideIndex = (slideIndex + 1) % slides.length;
+        slides[slideIndex].classList.add("active");
+      }
+    }, 3500);
+
+    function openAdmin() {
+      const pass = prompt("أدخل كلمة مرور الإدارة:");
+      if (pass !== "admin.com") return alert("كلمة المرور غير صحيحة!");
+      document.getElementById("admTicker").value = appData.ticker;
+      document.getElementById("admLogo").value = appData.logo;
+      document.getElementById("admPhone").value = appData.orderPhone;
+      document.getElementById("admFb").value = appData.socials.fb || "";
+      document.getElementById("admTiktok").value = appData.socials.tiktok || "";
+      document.getElementById("admTg").value = appData.socials.tg || "";
+      document.getElementById("admInsta").value = appData.socials.insta || "";
+      renderAdminLists();
+      document.getElementById("adminModal").classList.add("open");
+    }
+    function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
+
+    function uploadImage(input, targetInputId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { document.getElementById(targetInputId).value = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveGeneralSettings() {
+      appData.ticker = document.getElementById("admTicker").value;
+      appData.logo = document.getElementById("admLogo").value;
+      appData.orderPhone = document.getElementById("admPhone").value;
+      appData.socials = {
+        fb: document.getElementById("admFb").value,
+        tiktok: document.getElementById("admTiktok").value,
+        tg: document.getElementById("admTg").value,
+        insta: document.getElementById("admInsta").value
+      };
+      syncToCloud();
+    }
+
+    function addBanner() {
+      const url = document.getElementById("newBannerUrl").value.trim();
+      if (!url) return;
+      appData.banners.push(url);
+      document.getElementById("newBannerUrl").value = "";
+      renderAdminLists();
+      syncToCloud();
+    }
+
+    function addProduct() {
+      const name = document.getElementById("pName").value.trim();
+      const price = Number(document.getElementById("pPrice").value);
+      if (!name || !price) return alert("اكتب اسم المنتج والسعر!");
+      appData.products.unshift({
+        id: Date.now(),
+        name,
+        brand: document.getElementById("pBrand").value.trim() || "عام",
+        img: document.getElementById("pImg").value.trim() || appData.logo,
+        oldPrice: Number(document.getElementById("pOldPrice").value) || 0,
+        price,
+        hasTimer: document.getElementById("pHasTimer").checked,
+        timerEnd: document.getElementById("pTimerEnd").value
+      });
+      document.getElementById("pName").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pOldPrice").value = "";
+      renderAdminLists();
+      syncToCloud();
+    }
+
+    function renderAdminLists() {
+      document.getElementById("adminBannersList").innerHTML = appData.banners.map((b, i) => `
+        <div class="item-row">
+          <span>بانر رقم ${i + 1}</span>
+          <button class="del-btn" onclick="appData.banners.splice(${i},1);renderAdminLists();syncToCloud()">حذف</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminProductsList").innerHTML = appData.products.map((p, i) => `
+        <div class="item-row">
+          <span>${p.name} (${p.price} ج.م)</span>
+          <button class="del-btn" onclick="appData.products.splice(${i},1);renderAdminLists();syncToCloud()">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
