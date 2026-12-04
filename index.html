@@ -297,6 +297,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" id="audioToggleBtn" onclick="toggleBgAudio()" title="تشغيل/إيقاف الصوت" style="display:none;">🔇</button>
         <button class="icon-btn" onclick="toggleCart()" title="سلة المشتريات">
           🛒 <span class="cart-badge" id="cartCount">0</span>
         </button>
@@ -373,7 +374,11 @@
 
         <label>شعار / أيقونة الصيدلية (تظهر في الهيدر وأيقونة التطبيق/الموقع):</label>
         <input type="text" id="admLogo" class="form-input" placeholder="رابط الصورة">
-        <input type="file" accept="image/*" onchange="uploadImage(this, 'admLogo')" class="form-input">
+        <input type="file" accept="image/*" onchange="uploadMedia(this, 'admLogo')" class="form-input">
+
+        <label>أغنية / صوت خلفية للموقع (رابط MP3 أو اختر ملف صوت):</label>
+        <input type="text" id="admBgAudio" class="form-input" placeholder="رابط ملف الصوت (اختياري)">
+        <input type="file" accept="audio/*" onchange="uploadMedia(this, 'admBgAudio')" class="form-input">
 
         <label>رقم واتساب استقبال الطلبات:</label>
         <input type="text" id="admPhone" class="form-input" placeholder="01005775410">
@@ -396,10 +401,10 @@
 
       <!-- Banners Management -->
       <div class="admin-group">
-        <h3>3. صور البانر المتحرك</h3>
-        <input type="text" id="newBannerUrl" class="form-input" placeholder="رابط صورة البانر">
-        <input type="file" accept="image/*" onchange="uploadImage(this, 'newBannerUrl')" class="form-input">
-        <button class="save-btn" onclick="addBanner()">إضافة بانر ➕</button>
+        <h3>3. صور أو فيديو البانر المتحرك</h3>
+        <input type="text" id="newBannerUrl" class="form-input" placeholder="رابط صورة أو فيديو (MP4)">
+        <input type="file" accept="image/*,video/*" onchange="uploadMedia(this, 'newBannerUrl')" class="form-input">
+        <button class="save-btn" onclick="addBanner()">إضافة للبانر ➕</button>
         <div id="adminBannersList"></div>
       </div>
 
@@ -413,7 +418,7 @@
         </select>
         <input type="text" id="pBrand" class="form-input" placeholder="اسم القسم أو البراند (مثلاً: الصحة، الجمال)">
         <input type="text" id="pImg" class="form-input" placeholder="رابط صورة المنتج أو اختر صورة">
-        <input type="file" accept="image/*" onchange="uploadImage(this, 'pImg')" class="form-input">
+        <input type="file" accept="image/*" onchange="uploadMedia(this, 'pImg')" class="form-input">
         <div style="display:flex;gap:8px;">
           <input type="number" id="pOldPrice" class="form-input" placeholder="السعر قبل الخصم (اختياري)">
           <input type="number" id="pPrice" class="form-input" placeholder="السعر الحالي">
@@ -514,9 +519,23 @@
       }
 
       const slider = document.getElementById("bannerSlider");
-      slider.innerHTML = appData.banners.map((b, i) =>
-        `<img src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}">`
-      ).join("");
+      slider.innerHTML = appData.banners.map((b, i) => {
+        const isVid = b.startsWith("data:video") || /\.(mp4|webm|ogg)(\?.*)?$/i.test(b);
+        return isVid
+          ? `<video src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}" autoplay muted loop playsinline controls></video>`
+          : `<img src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}">`;
+      }).join("");
+
+      const audioEl = document.getElementById("siteBgAudio");
+      const audioBtn = document.getElementById("audioToggleBtn");
+      if (appData.bgAudio && appData.bgAudio.trim()) {
+        if (audioEl.src !== appData.bgAudio.trim()) audioEl.src = appData.bgAudio.trim();
+        audioBtn.style.display = "flex";
+      } else {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+        audioBtn.style.display = "none";
+      }
 
       const allCats = [
         ...(appData.categories || []),
@@ -675,11 +694,24 @@
     setInterval(() => {
       const slides = document.querySelectorAll(".banner-slide");
       if (slides.length > 1) {
-        slides[slideIndex].classList.remove("active");
+        const cur = slides[slideIndex];
+        if (cur && cur.tagName === "VIDEO" && !cur.paused && !cur.muted) return;
+        cur.classList.remove("active");
         slideIndex = (slideIndex + 1) % slides.length;
         slides[slideIndex].classList.add("active");
       }
-    }, 3500);
+    }, 4500);
+
+    function toggleBgAudio() {
+      const audioEl = document.getElementById("siteBgAudio");
+      const audioBtn = document.getElementById("audioToggleBtn");
+      if (audioEl.paused) {
+        audioEl.play().then(() => { audioBtn.innerText = "🔊"; }).catch(() => alert("اضغط مرة أخرى لتشغيل الصوت"));
+      } else {
+        audioEl.pause();
+        audioBtn.innerText = "🔇";
+      }
+    }
 
     function openAdmin() {
       const pass = prompt("أدخل كلمة مرور الإدارة:");
@@ -687,6 +719,7 @@
       document.getElementById("admTicker").value = appData.ticker || "";
       document.getElementById("admCustomNote").value = appData.customNote || "";
       document.getElementById("admLogo").value = appData.logo || "";
+      document.getElementById("admBgAudio").value = appData.bgAudio || "";
       document.getElementById("admPhone").value = appData.orderPhone || "";
       document.getElementById("admFb").value = appData.socials.fb || "";
       document.getElementById("admTiktok").value = appData.socials.tiktok || "";
@@ -697,9 +730,12 @@
     }
     function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
 
-    function uploadImage(input, targetInputId) {
+    function uploadMedia(input, targetInputId) {
       const file = input.files[0];
       if (!file) return;
+      if (file.size > 1500000) {
+        alert("تنبيه: حجم الملف كبير وقد لا يُحفظ في قاعدة البيانات السحابية. يفضل استخدام رابط مباشر للملفات الكبيرة.");
+      }
       const reader = new FileReader();
       reader.onload = e => { document.getElementById(targetInputId).value = e.target.result; };
       reader.readAsDataURL(file);
@@ -709,6 +745,7 @@
       appData.ticker = document.getElementById("admTicker").value;
       appData.customNote = document.getElementById("admCustomNote").value;
       appData.logo = document.getElementById("admLogo").value;
+      appData.bgAudio = document.getElementById("admBgAudio").value;
       appData.orderPhone = document.getElementById("admPhone").value;
       appData.socials = {
         fb: document.getElementById("admFb").value,
@@ -784,5 +821,6 @@
 
     loadData();
   </script>
+  <audio id="siteBgAudio" loop playsinline></audio>
 </body>
 </html>
