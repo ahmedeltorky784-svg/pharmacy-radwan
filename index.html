@@ -376,10 +376,6 @@
         <input type="text" id="admLogo" class="form-input" placeholder="رابط الصورة">
         <input type="file" accept="image/*" onchange="uploadMedia(this, 'admLogo')" class="form-input">
 
-        <label>أغنية / صوت خلفية للموقع (رابط MP3 أو اختر ملف صوت):</label>
-        <input type="text" id="admBgAudio" class="form-input" placeholder="رابط ملف الصوت (اختياري)">
-        <input type="file" accept="audio/*" onchange="uploadMedia(this, 'admBgAudio')" class="form-input">
-
         <label>رقم واتساب استقبال الطلبات:</label>
         <input type="text" id="admPhone" class="form-input" placeholder="01005775410">
 
@@ -391,26 +387,43 @@
         <button class="save-btn" onclick="saveGeneralSettings()">حفظ الإعدادات العامة ✅</button>
       </div>
 
+      <!-- Dedicated Sound Box -->
+      <div class="admin-group">
+        <h3>2. إضافة صوت (أغنية / صوت خلفية للموقع)</h3>
+        <input type="text" id="admBgAudio" class="form-input" placeholder="رابط ملف الصوت (MP3 أو غيره)">
+        <input type="file" accept="audio/*" onchange="uploadMedia(this, 'admBgAudio')" class="form-input">
+        <button class="save-btn" onclick="saveSoundOnly()">حفظ الصوت 🔊</button>
+        <button class="del-btn" style="margin-right:6px;padding:10px 14px;" onclick="clearSoundOnly()">إزالة الصوت</button>
+      </div>
+
+      <!-- Dedicated Video with Sound for Banner -->
+      <div class="admin-group">
+        <h3>3. إضافة فيديو بصوت للبانر المتحرك</h3>
+        <input type="text" id="newBannerVideoUrl" class="form-input" placeholder="رابط فيديو بصوت (MP4)">
+        <input type="file" accept="video/*" onchange="uploadMedia(this, 'newBannerVideoUrl')" class="form-input">
+        <button class="save-btn" onclick="addVideoBanner()">إضافة فيديو بصوت للبانر 🎬</button>
+      </div>
+
+      <!-- Banners Management (Images & Videos) -->
+      <div class="admin-group">
+        <h3>4. صور البانر المتحرك وإدارة عناصر البانر</h3>
+        <input type="text" id="newBannerUrl" class="form-input" placeholder="رابط صورة البانر">
+        <input type="file" accept="image/*" onchange="uploadMedia(this, 'newBannerUrl')" class="form-input">
+        <button class="save-btn" onclick="addBanner()">إضافة صورة بانر ➕</button>
+        <div id="adminBannersList"></div>
+      </div>
+
       <!-- Categories Management -->
       <div class="admin-group">
-        <h3>2. إدارة الأقسام (مثل: الصحة، الجمال، العناية بالبشرة...)</h3>
+        <h3>5. إدارة الأقسام (مثل: الصحة، الجمال، العناية بالبشرة...)</h3>
         <input type="text" id="newCategoryName" class="form-input" placeholder="اسم القسم الجديد (مثلاً: الصحة أو الجمال)">
         <button class="save-btn" onclick="addCategory()">إضافة قسم ➕</button>
         <div id="adminCategoriesList" style="margin-top:8px;"></div>
       </div>
 
-      <!-- Banners Management -->
-      <div class="admin-group">
-        <h3>3. صور أو فيديو البانر المتحرك</h3>
-        <input type="text" id="newBannerUrl" class="form-input" placeholder="رابط صورة أو فيديو (MP4)">
-        <input type="file" accept="image/*,video/*" onchange="uploadMedia(this, 'newBannerUrl')" class="form-input">
-        <button class="save-btn" onclick="addBanner()">إضافة للبانر ➕</button>
-        <div id="adminBannersList"></div>
-      </div>
-
       <!-- Products Management -->
       <div class="admin-group">
-        <h3>4. إضافة / إدارة المنتجات والعروض</h3>
+        <h3>6. إضافة / إدارة المنتجات والعروض</h3>
         <input type="text" id="pName" class="form-input" placeholder="اسم المنتج">
         <label style="font-size:12px;font-weight:700;color:var(--burgundy);">اختر القسم أو اكتب اسم قسم/براند:</label>
         <select id="pCategorySelect" class="form-input" onchange="document.getElementById('pBrand').value = this.value">
@@ -433,6 +446,8 @@
     </div>
   </div>
 
+  <audio id="siteBgAudio" loop playsinline></audio>
+
   <script>
     const FIREBASE_URL = "https://pharmacy-radwan-default-rtdb.firebaseio.com/";
 
@@ -440,6 +455,7 @@
       ticker: "مرحباً بكم في صيدلية الدكتور محمد فتحي رضوان - خصومات قوية وتوصيل سريع لجميع الطلبات!",
       customNote: "النهاردة الجمعة.. ابدأ يومك بذكر الله والصلاة على النبي ﷺ",
       logo: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png",
+      bgAudio: "",
       orderPhone: "01005775410",
       socials: { fb: "", tiktok: "", tg: "", insta: "" },
       categories: ["الصحة", "الجمال", "عناية بالبشرة"],
@@ -466,6 +482,16 @@
     let quantities = {};
     let slideIndex = 0;
 
+    function isVideoBanner(item) {
+      if (!item) return false;
+      if (typeof item === "object") return item.type === "video";
+      return item.startsWith("data:video") || /\.(mp4|webm|ogg)(\?.*)?$/i.test(item);
+    }
+
+    function getBannerSrc(item) {
+      return typeof item === "object" ? item.src : item;
+    }
+
     async function loadData() {
       if (FIREBASE_URL.startsWith("http")) {
         try {
@@ -479,6 +505,7 @@
             if (!appData.socials) appData.socials = {};
             if (!appData.categories) appData.categories = ["الصحة", "الجمال"];
             if (typeof appData.customNote !== "string") appData.customNote = "";
+            if (typeof appData.bgAudio !== "string") appData.bgAudio = "";
           }
         } catch (e) { console.log("Using default data"); }
       }
@@ -518,19 +545,26 @@
         noteBox.classList.remove("visible");
       }
 
+      slideIndex = 0;
       const slider = document.getElementById("bannerSlider");
       slider.innerHTML = appData.banners.map((b, i) => {
-        const isVid = b.startsWith("data:video") || /\.(mp4|webm|ogg)(\?.*)?$/i.test(b);
-        return isVid
-          ? `<video src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}" autoplay muted loop playsinline controls></video>`
-          : `<img src="${b}" class="banner-slide ${i === 0 ? 'active' : ''}">`;
+        const src = getBannerSrc(b);
+        if (isVideoBanner(b)) {
+          return `<video src="${src}" class="banner-slide ${i === 0 ? 'active' : ''}" autoplay playsinline controls></video>`;
+        }
+        return `<img src="${src}" class="banner-slide ${i === 0 ? 'active' : ''}">`;
       }).join("");
 
       const audioEl = document.getElementById("siteBgAudio");
       const audioBtn = document.getElementById("audioToggleBtn");
-      if (appData.bgAudio && appData.bgAudio.trim()) {
-        if (audioEl.src !== appData.bgAudio.trim()) audioEl.src = appData.bgAudio.trim();
+      const audioUrl = (appData.bgAudio || "").trim();
+      if (audioUrl) {
+        if (audioEl.getAttribute("src") !== audioUrl) {
+          audioEl.src = audioUrl;
+          audioEl.load();
+        }
         audioBtn.style.display = "flex";
+        audioBtn.innerText = audioEl.paused ? "🔇" : "🔊";
       } else {
         audioEl.pause();
         audioEl.removeAttribute("src");
@@ -564,6 +598,19 @@
       document.getElementById("socialLinksDisplay").innerHTML = socialHTML;
 
       renderProducts();
+    }
+
+    function toggleBgAudio() {
+      const audioEl = document.getElementById("siteBgAudio");
+      const audioBtn = document.getElementById("audioToggleBtn");
+      if (!audioEl.getAttribute("src")) return;
+      if (audioEl.paused) {
+        audioEl.muted = false;
+        audioEl.play().then(() => { audioBtn.innerText = "🔊"; }).catch(() => {});
+      } else {
+        audioEl.pause();
+        audioBtn.innerText = "🔇";
+      }
     }
 
     function selectBrand(b) {
@@ -695,23 +742,17 @@
       const slides = document.querySelectorAll(".banner-slide");
       if (slides.length > 1) {
         const cur = slides[slideIndex];
-        if (cur && cur.tagName === "VIDEO" && !cur.paused && !cur.muted) return;
+        if (cur && cur.tagName === "VIDEO" && !cur.paused) return;
         cur.classList.remove("active");
         slideIndex = (slideIndex + 1) % slides.length;
-        slides[slideIndex].classList.add("active");
+        const next = slides[slideIndex];
+        next.classList.add("active");
+        if (next.tagName === "VIDEO") {
+          next.muted = false;
+          next.play().catch(() => {});
+        }
       }
     }, 4500);
-
-    function toggleBgAudio() {
-      const audioEl = document.getElementById("siteBgAudio");
-      const audioBtn = document.getElementById("audioToggleBtn");
-      if (audioEl.paused) {
-        audioEl.play().then(() => { audioBtn.innerText = "🔊"; }).catch(() => alert("اضغط مرة أخرى لتشغيل الصوت"));
-      } else {
-        audioEl.pause();
-        audioBtn.innerText = "🔇";
-      }
-    }
 
     function openAdmin() {
       const pass = prompt("أدخل كلمة مرور الإدارة:");
@@ -745,7 +786,6 @@
       appData.ticker = document.getElementById("admTicker").value;
       appData.customNote = document.getElementById("admCustomNote").value;
       appData.logo = document.getElementById("admLogo").value;
-      appData.bgAudio = document.getElementById("admBgAudio").value;
       appData.orderPhone = document.getElementById("admPhone").value;
       appData.socials = {
         fb: document.getElementById("admFb").value,
@@ -756,12 +796,22 @@
       syncToCloud();
     }
 
-    function addCategory() {
-      const name = document.getElementById("newCategoryName").value.trim();
-      if (!name) return;
-      if (!appData.categories) appData.categories = [];
-      if (!appData.categories.includes(name)) appData.categories.push(name);
-      document.getElementById("newCategoryName").value = "";
+    function saveSoundOnly() {
+      appData.bgAudio = document.getElementById("admBgAudio").value.trim();
+      syncToCloud();
+    }
+
+    function clearSoundOnly() {
+      appData.bgAudio = "";
+      document.getElementById("admBgAudio").value = "";
+      syncToCloud();
+    }
+
+    function addVideoBanner() {
+      const url = document.getElementById("newBannerVideoUrl").value.trim();
+      if (!url) return alert("ضع رابط الفيديو أو اختر ملف فيديو أولاً!");
+      appData.banners.push({ type: "video", src: url });
+      document.getElementById("newBannerVideoUrl").value = "";
       renderAdminLists();
       syncToCloud();
     }
@@ -769,8 +819,18 @@
     function addBanner() {
       const url = document.getElementById("newBannerUrl").value.trim();
       if (!url) return;
-      appData.banners.push(url);
+      appData.banners.push({ type: "image", src: url });
       document.getElementById("newBannerUrl").value = "";
+      renderAdminLists();
+      syncToCloud();
+    }
+
+    function addCategory() {
+      const name = document.getElementById("newCategoryName").value.trim();
+      if (!name) return;
+      if (!appData.categories) appData.categories = [];
+      if (!appData.categories.includes(name)) appData.categories.push(name);
+      document.getElementById("newCategoryName").value = "";
       renderAdminLists();
       syncToCloud();
     }
@@ -806,7 +866,7 @@
 
       document.getElementById("adminBannersList").innerHTML = appData.banners.map((b, i) => `
         <div class="item-row">
-          <span>بانر رقم ${i + 1}</span>
+          <span>${isVideoBanner(b) ? "فيديو بانر" : "صورة بانر"} رقم ${i + 1}</span>
           <button class="del-btn" onclick="appData.banners.splice(${i},1);renderAdminLists();syncToCloud()">حذف</button>
         </div>
       `).join("");
@@ -821,6 +881,5 @@
 
     loadData();
   </script>
-  <audio id="siteBgAudio" loop playsinline></audio>
 </body>
 </html>
