@@ -7,7 +7,6 @@
   <style>
     :root {
       --primary: #7A1C24;
-      --primary-dark: #581218;
       --accent: #F26419;
       --bg: #F6F7F9;
       --card: #FFFFFF;
@@ -17,9 +16,8 @@
       --success: #16A34A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 86px; }
 
-    /* Top Header */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       background: var(--card); border-bottom: 1px solid var(--border);
@@ -31,7 +29,7 @@
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px;
     }
-    .brand-title { font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--primary); }
+    .brand-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; color: var(--primary); }
     .brand-sub { font-size: 10px; color: var(--muted); }
 
     .search-box {
@@ -53,44 +51,67 @@
       font-weight: 800; display: grid; place-items: center; padding: 0 4px;
     }
 
-    /* Promo Banner */
     .container { max-width: 960px; margin: 0 auto; padding: 12px 14px; }
-    .promo-banner {
-      background: linear-gradient(120deg, #FF7B1C 0%, #F24E1E 60%, var(--primary) 100%);
-      color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      box-shadow: 0 8px 20px rgba(242, 100, 25, 0.18);
+
+    /* Animated Slideshow */
+    .slider-wrap {
+      position: relative; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(120deg, #FF7B1C, var(--primary));
+      margin-bottom: 10px; height: 175px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
     }
-    .promo-tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
-    .promo-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
-    .promo-desc { font-size: 12px; opacity: 0.95; }
-    .promo-pill {
-      background: #fff; color: var(--primary); font-weight: 900; font-size: 20px;
-      padding: 10px 14px; border-radius: 14px; text-align: center; flex-shrink: 0;
+    .slide {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s ease;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px; color: #fff; background-size: cover; background-position: center;
+    }
+    .slide.active { opacity: 1; z-index: 2; }
+    .slide-overlay {
+      position: relative; z-index: 2; max-width: 72%;
+      background: rgba(0,0,0,0.34); padding: 10px 12px; border-radius: 14px;
+      backdrop-filter: blur(2px);
+    }
+    .slide-title { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+    .slide-sub { font-size: 12px; opacity: 0.96; }
+    .slide-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+    }
+    .slider-dots {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 5; display: flex; gap: 6px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.5);
+      border: none; cursor: pointer; transition: width 0.25s;
+    }
+    .dot.active { width: 20px; background: #fff; }
+
+    /* Daily Reminder / Salawat Strip */
+    .reminder-bar {
+      background: #FFF8EB; border: 1px solid #F6D59B; color: #5C3A00;
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+      font-size: 13px; font-weight: 800; text-align: center;
     }
 
     /* Quick Prescription Strip */
     .rx-strip {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; margin-bottom: 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px;
     }
-    .rx-steps { font-size: 12px; font-weight: 700; color: var(--text); }
+    .rx-steps { font-size: 12.5px; font-weight: 800; color: var(--text); }
     .rx-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .btn-rx {
       background: var(--primary); color: #fff; border: none; border-radius: 11px;
-      padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      padding: 9px 13px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Section Title */
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; }
     .sec-title { font-size: 15px; font-weight: 800; }
     .sec-link { font-size: 12px; color: var(--primary); font-weight: 700; cursor: pointer; background: none; border: none; }
 
-    /* Categories Grid */
     .cats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
     }
-    @media (max-width: 520px) { .cats-grid { grid-template-columns: repeat(3, 1fr); } }
     .cat-card {
       background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
       padding: 10px 8px; text-align: center; cursor: pointer; transition: 0.15s;
@@ -99,11 +120,9 @@
     .cat-icon { font-size: 24px; margin-bottom: 5px; }
     .cat-name { font-size: 11.5px; font-weight: 700; line-height: 1.25; }
 
-    /* Products Grid */
     .products-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
     }
-    @media (min-width: 720px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
     .prod-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
@@ -115,22 +134,18 @@
       padding: 3px 8px; border-radius: 99px;
     }
     .prod-img-wrap {
-      width: 100%; height: 128px; border-radius: 12px; background: #F8F9FB;
+      width: 100%; height: 124px; border-radius: 12px; background: #F8F9FB;
       display: grid; place-items: center; overflow: hidden; cursor: pointer;
     }
     .prod-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .prod-brand { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .prod-name { font-size: 13px; font-weight: 800; line-height: 1.3; cursor: pointer; min-height: 34px; }
-    .prod-price-row { display: flex; align-items: center; gap: 6px; }
+    .prod-name { font-size: 12.5px; font-weight: 800; line-height: 1.3; cursor: pointer; min-height: 32px; }
     .prod-price { font-size: 14px; font-weight: 900; color: var(--primary); }
-    .prod-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
     .btn-add {
       width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px;
       padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .btn-add:active { transform: scale(0.98); }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
       background: var(--card); border-top: 1px solid var(--border);
@@ -143,9 +158,8 @@
     .nav-item.active { color: var(--primary); }
     .nav-item span:first-child { font-size: 18px; }
 
-    /* Modals / Drawers */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.52); z-index: 60;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 70;
       display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
@@ -156,13 +170,6 @@
     .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .sheet-title { font-size: 16px; font-weight: 900; }
     .close-btn { border: none; background: var(--bg); width: 32px; height: 32px; border-radius: 99px; font-size: 16px; cursor: pointer; }
-
-    .cart-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 1px solid var(--border); padding: 10px 0;
-    }
-    .qty-box { display: flex; align-items: center; gap: 8px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-weight: 800; cursor: pointer; }
 
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
@@ -177,13 +184,23 @@
       width: 100%; background: var(--success); color: #fff; border: none; border-radius: 12px;
       padding: 11px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 6px;
     }
-    .admin-list-item {
+    .btn-outline {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; margin-top: 4px;
+    }
+    .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; font-size: 12px;
     }
     .btn-danger {
       background: #DC2626; color: #fff; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; cursor: pointer;
     }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding: 10px 0;
+    }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -198,7 +215,7 @@
     </div>
     <div class="search-box">
       <span>🔍</span>
-      <input id="searchInput" type="text" placeholder="ابحث عن مستحضر، سيروم، فيتامين..." oninput="renderProducts()" />
+      <input id="searchInput" type="text" placeholder="ابحث عن مستحضر..." oninput="renderProducts()" />
     </div>
     <button class="icon-btn" onclick="openModal('cartModal')" aria-label="السلة">
       🛒
@@ -207,19 +224,20 @@
   </header>
 
   <main class="container">
-    <section class="promo-banner" id="promoBanner">
-      <div>
-        <span class="promo-tag" id="promoTag">عروض المستحضرات</span>
-        <div class="promo-title" id="promoTitle">خصومات قوية على مستحضرات العناية</div>
-        <div class="promo-desc" id="promoDesc">منتجات أصلية 100% وتوصيل لباب البيت</div>
-      </div>
-      <div class="promo-pill" id="promoBadge">حتى 30%</div>
+    <!-- Animated Slideshow -->
+    <section class="slider-wrap" id="heroSlider">
+      <div id="slidesContainer"></div>
+      <div class="slider-dots" id="sliderDots"></div>
     </section>
 
+    <!-- Editable Reminder / Salawat Bar -->
+    <div class="reminder-bar" id="dailyReminderBar">هل صليت على النبي اليوم؟ ﷺ</div>
+
+    <!-- Quick Order + Camera Rx Strip -->
     <section class="rx-strip">
       <div>
-        <div class="rx-steps">📋 اطلب روشتتك أو مستحضراتك بسهولة</div>
-        <div class="rx-sub">اكتب اسم الدواء أو المستحضر أو أرسل التفاصيل مباشرة للصيدلية</div>
+        <div class="rx-steps">📋 اطلب روشتتك أو مستحضراتك</div>
+        <div class="rx-sub">اكتب الأصناف أو صوّر الروشتة بالكاميرا وأرسلها للصيدلية</div>
       </div>
       <button class="btn-rx" onclick="openModal('rxModal')">إرسال طلب / روشتة</button>
     </section>
@@ -247,27 +265,62 @@
     <button class="nav-item" id="navCart" onclick="openModal('cartModal')">
       <span>🛍️</span><span>السلة</span>
     </button>
-    <button class="nav-item" id="navAdmin" onclick="openAdminAuth()">
+    <button class="nav-item" id="navAdmin" onclick="openPasswordModal()">
       <span>🔐</span><span>الإدارة</span>
     </button>
   </nav>
 
-  <!-- Product Details Modal -->
-  <div class="modal-backdrop" id="detailModal">
+  <!-- Custom Password Modal (Works reliably inside any WebView) -->
+  <div class="modal-backdrop" id="passModal">
     <div class="modal-sheet">
       <div class="sheet-head">
-        <div class="sheet-title" id="detailTitle">تفاصيل المستحضر</div>
-        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+        <div class="sheet-title">دخول لوحة الإدارة</div>
+        <button class="close-btn" onclick="closeModal('passModal')">✕</button>
       </div>
-      <div id="detailBody"></div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input id="adminPassInput" type="password" placeholder="أدخل كلمة المرور..." />
+      </div>
+      <div id="passErrorMsg" style="color:#DC2626;font-size:12px;font-weight:700;margin-bottom:8px;"></div>
+      <button class="btn-primary" onclick="verifyAdminPass()">دخول الإدارة</button>
     </div>
   </div>
 
-  <!-- Cart & Checkout Modal -->
+  <!-- Prescription & Camera Modal -->
+  <div class="modal-backdrop" id="rxModal">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">إرسال روشتة أو طلب سريع</div>
+        <button class="close-btn" onclick="closeModal('rxModal')">✕</button>
+      </div>
+
+      <div class="field">
+        <label>📷 تصوير الروشتة أو اختيار صورة من الهاتف</label>
+        <input id="rxCameraInput" type="file" accept="image/*" capture="environment" onchange="onRxImageSelected(event)" />
+        <div id="rxPreviewBox" style="margin-top:8px;display:none;">
+          <img id="rxPreviewImg" style="max-width:100%;max-height:180px;border-radius:12px;border:1px solid var(--border);object-fit:contain;" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>الأدوية أو المستحضرات المطلوبة</label>
+        <textarea id="rxText" rows="3" placeholder="اكتب الأصناف أو ملاحظات الروشتة..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>رقم الهاتف أو العنوان</label>
+        <input id="rxContact" type="text" placeholder="رقم الموبايل والعنوان" />
+      </div>
+
+      <button class="btn-primary" onclick="sendRx()">إرسال للصيدلية على واتساب</button>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal-sheet">
       <div class="sheet-head">
-        <div class="sheet-title">سلة المشتريات وإتمام الطلب</div>
+        <div class="sheet-title">سلة المشتريات</div>
         <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
       </div>
       <div id="cartItemsContainer"></div>
@@ -284,39 +337,9 @@
       </div>
       <div class="field">
         <label>العنوان أو رقم التليفون</label>
-        <input id="customerAddress" type="text" placeholder="مثال: المطرية - شارع ... - تليفون ..." />
+        <input id="customerAddress" type="text" placeholder="العنوان ورقم التليفون" />
       </div>
-      <div class="field">
-        <label>ملاحظات إضافية</label>
-        <input id="orderNote" type="text" placeholder="أي ملاحظة حول الطلب أو التركيز..." />
-      </div>
-      <div class="field">
-        <label>طريقة الدفع</label>
-        <select id="paymentMethod">
-          <option value="كاش عند الاستلام">كاش عند الاستلام</option>
-          <option value="تحويل / محفظة إلكترونية">تحويل / محفظة إلكترونية</option>
-        </select>
-      </div>
-      <button class="btn-success" onclick="submitOrder()">إرسال الطلب عبر واتساب وحفظه</button>
-    </div>
-  </div>
-
-  <!-- Prescription / Quick Request Modal -->
-  <div class="modal-backdrop" id="rxModal">
-    <div class="modal-sheet">
-      <div class="sheet-head">
-        <div class="sheet-title">إرسال روشتة أو طلب سريع</div>
-        <button class="close-btn" onclick="closeModal('rxModal')">✕</button>
-      </div>
-      <div class="field">
-        <label>اكتب أسماء الأدوية أو المستحضرات المطلوبة</label>
-        <textarea id="rxText" rows="4" placeholder="اكتب الأصناف المطلوبة والكميات..."></textarea>
-      </div>
-      <div class="field">
-        <label>رقم الهاتف أو العنوان</label>
-        <input id="rxContact" type="text" placeholder="رقم الموبايل والعنوان" />
-      </div>
-      <button class="btn-primary" onclick="sendRx()">إرسال للصيدلية على واتساب</button>
+      <button class="btn-success" onclick="submitOrder()">إرسال الطلب على واتساب</button>
     </div>
   </div>
 
@@ -324,34 +347,45 @@
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-sheet">
       <div class="sheet-head">
-        <div class="sheet-title">لوحة إدارة المستحضرات والعروض</div>
+        <div class="sheet-title">لوحة الإدارة</div>
         <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
       </div>
 
       <div class="field">
-        <label>عنوان البانر الرئيسي</label>
-        <input id="admPromoTitle" type="text" />
+        <label>رسالة / تذكير (مثال: هل صليت على النبي اليوم؟)</label>
+        <input id="admReminderInput" type="text" placeholder="هل صليت على النبي اليوم؟ ﷺ" />
+      </div>
+      <button class="btn-primary" onclick="saveReminderAdmin()">حفظ الرسالة وتحديثها</button>
+
+      <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)" />
+      <h3 style="font-size:14px;font-weight:800;margin-bottom:8px">إضافة صورة لشاشة العرض المتحركة</h3>
+
+      <div class="field">
+        <label>اختر صورة من الجهاز لشاشة العرض</label>
+        <input id="admSlideFile" type="file" accept="image/*" onchange="onSlideFileSelected(event)" />
       </div>
       <div class="field">
-        <label>وصف البانر</label>
-        <input id="admPromoDesc" type="text" />
+        <label>أو ضع رابط صورة (اختياري)</label>
+        <input id="admSlideUrl" type="text" placeholder="https://..." />
       </div>
       <div class="field">
-        <label>شارة الخصم (مثال: خصم 25%)</label>
-        <input id="admPromoBadge" type="text" />
+        <label>عنوان الشريحة</label>
+        <input id="admSlideTitle" type="text" placeholder="مثال: عروض مستحضرات العناية" />
       </div>
-      <button class="btn-primary" onclick="saveBannerAdmin()">حفظ إعدادات البانر</button>
+      <div class="field">
+        <label>وصف مختصر للشريحة</label>
+        <input id="admSlideSub" type="text" placeholder="توصيل سريع ومنتجات أصلية" />
+      </div>
+      <button class="btn-success" onclick="addSlideAdmin()">إضافة للشاشة المتحركة</button>
+
+      <div id="adminSlidesList" style="margin-top:10px;"></div>
 
       <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)" />
       <h3 style="font-size:14px;font-weight:800;margin-bottom:8px">إضافة مستحضر جديد</h3>
 
       <div class="field">
         <label>اسم المستحضر</label>
-        <input id="admProdName" type="text" placeholder="مثال: سيروم فيتامين سي 30 مل" />
-      </div>
-      <div class="field">
-        <label>الماركة / الشركة</label>
-        <input id="admProdBrand" type="text" placeholder="مثال: لاروش / فيتشي / بيوديرما" />
+        <input id="admProdName" type="text" placeholder="اسم المستحضر" />
       </div>
       <div class="field">
         <label>القسم</label>
@@ -359,21 +393,16 @@
       </div>
       <div class="field">
         <label>السعر (ج.م)</label>
-        <input id="admProdPrice" type="number" step="0.5" placeholder="250" />
+        <input id="admProdPrice" type="number" step="0.5" placeholder="200" />
       </div>
       <div class="field">
-        <label>رابط صورة المستحضر (اختياري)</label>
-        <input id="admProdImg" type="text" placeholder="https://..." />
+        <label>صورة المستحضر من الجهاز أو رابط</label>
+        <input id="admProdFile" type="file" accept="image/*" onchange="onProdFileSelected(event)" />
+        <input id="admProdImg" type="text" style="margin-top:6px;" placeholder="رابط الصورة (اختياري)" />
       </div>
-      <div class="field">
-        <label>وصف مختصر</label>
-        <input id="admProdDesc" type="text" placeholder="دواعي الاستخدام أو المميزات..." />
-      </div>
-      <button class="btn-success" onclick="addProductAdmin()">إضافة المستحضر وحفظه</button>
+      <button class="btn-primary" onclick="addProductAdmin()">إضافة المستحضر</button>
 
-      <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)" />
-      <h3 style="font-size:14px;font-weight:800;margin-bottom:8px">المنتجات الحالية</h3>
-      <div id="adminProdList"></div>
+      <div id="adminProdList" style="margin-top:10px;"></div>
     </div>
   </div>
 
@@ -392,99 +421,114 @@
       { id: "devices", name: "أجهزة وعطور", icon: "🌡️" }
     ];
 
-    const DEFAULT_PRODUCTS = [
+    const DEFAULT_SLIDES = [
       {
-        id: "p1", name: "سيروم هيالورونيك وفيتامين سي للبشرة 30 مل", brand: "SkinCare Lab",
-        cat: "skincare", price: 320, oldPrice: 390, offer: "عرض خاص",
-        img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=70",
-        desc: "يساعد على ترطيب البشرة بعمق ومنحها إشراقة ونضارة يومية مناسبة لمعظم أنواع البشرة."
+        id: "s1",
+        title: "عروض المستحضرات والعناية اليومية",
+        sub: "منتجات أصلية وتوصيل سريع لباب البيت",
+        img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=75"
       },
       {
-        id: "p2", name: "غسول منظف لطيف للوجه والجلد الحساس 200 مل", brand: "DermaCare",
-        cat: "skincare", price: 245, oldPrice: 280, offer: "الأكثر مبيعاً",
-        img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=70",
-        desc: "ينظف البشرة بلطف دون التسبب في جفاف أو تهيج ويحافظ على توازن الحاجز الواقي."
-      },
-      {
-        id: "p3", name: "مجموعة عناية وتغذية للشعر التالف 250 مل", brand: "HairVital",
-        cat: "haircare", price: 290, oldPrice: 350, offer: "خصم",
-        img: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=400&q=70",
-        desc: "تركيبة مغذية لتقوية ألياف الشعر وتقليل الهيشان وسهولة التصفيف."
-      },
-      {
-        id: "p4", name: "مالتي فيتامين وزنك ومعادن 30 كبسولة", brand: "PharmaLife",
-        cat: "supplements", price: 185, oldPrice: 0, offer: "",
-        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=70",
-        desc: "مكمل غذائي لدعم النشاط اليومي والمناعة والتركيز ضمن نمط حياة صحي."
-      },
-      {
-        id: "p5", name: "جهاز قياس حرارة رقمي سريع ودقيق", brand: "MediTech",
-        cat: "devices", price: 160, oldPrice: 195, offer: "جديد",
-        img: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=400&q=70",
-        desc: "قياس سريع مع شاشة رقمية واضحة وسهل الاستخدام للمنزل."
-      },
-      {
-        id: "p6", name: "كريم مرطب ومهدئ للأطفال 100 مل", brand: "BabySoft",
-        cat: "baby", price: 150, oldPrice: 0, offer: "",
-        img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=400&q=70",
-        desc: "تركيبة لطيفة ومختبرة لحماية بشرة الأطفال من الجفاف."
+        id: "s2",
+        title: "مكملات وفيتامينات أصلية",
+        sub: "اطلب مستحضراتك بسهولة من صيدلية د. محمد فتحي رضوان",
+        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=75"
       }
     ];
 
-    const DEFAULT_BANNER = {
-      tag: "مستحضرات الصيدلية",
-      title: "عروض المستحضرات والعناية اليومية",
-      desc: "اطلب مستحضراتك بسهولة مع توصيل سريع أو استلام من الصيدلية",
-      badge: "عروض مميزة"
-    };
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", name: "سيروم فيتامين سي للبشرة 30 مل", cat: "skincare", price: 320, offer: "عرض", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=70" },
+      { id: "p2", name: "غسول لطيف للوجه 200 مل", cat: "skincare", price: 245, offer: "مميز", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=70" },
+      { id: "p3", name: "مجموعة عناية بالشعر 250 مل", cat: "haircare", price: 290, offer: "", img: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=400&q=70" },
+      { id: "p4", name: "مالتي فيتامين وزنك 30 كبسولة", cat: "supplements", price: 185, offer: "", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=70" }
+    ];
 
     let state = {
       activeCat: "all",
+      slides: JSON.parse(localStorage.getItem("radwan_slides") || "null") || DEFAULT_SLIDES,
       products: JSON.parse(localStorage.getItem("radwan_products") || "null") || DEFAULT_PRODUCTS,
-      banner: JSON.parse(localStorage.getItem("radwan_banner") || "null") || DEFAULT_BANNER,
+      reminder: localStorage.getItem("radwan_reminder") || "هل صليت على النبي اليوم؟ ﷺ",
       cart: JSON.parse(localStorage.getItem("radwan_cart") || "[]"),
-      adminUnlocked: false
+      slideIdx: 0,
+      pickedSlideDataUrl: "",
+      pickedProdDataUrl: "",
+      rxImageName: ""
     };
 
     function saveLocal() {
+      localStorage.setItem("radwan_slides", JSON.stringify(state.slides));
       localStorage.setItem("radwan_products", JSON.stringify(state.products));
-      localStorage.setItem("radwan_banner", JSON.stringify(state.banner));
+      localStorage.setItem("radwan_reminder", state.reminder);
       localStorage.setItem("radwan_cart", JSON.stringify(state.cart));
     }
 
-    async function syncFirebaseDown() {
+    async function syncDown() {
       try {
         const res = await fetch(`${FB_URL}/radwanStore.json?t=${Date.now()}`);
         if (!res.ok) return;
         const data = await res.json();
-        if (data && Array.isArray(data.products) && data.products.length > 0) {
-          state.products = data.products;
-        }
-        if (data && data.banner) {
-          state.banner = Object.assign({}, DEFAULT_BANNER, data.banner);
-        }
+        if (!data) return;
+        if (Array.isArray(data.slides) && data.slides.length) state.slides = data.slides;
+        if (Array.isArray(data.products) && data.products.length) state.products = data.products;
+        if (typeof data.reminder === "string" && data.reminder.trim()) state.reminder = data.reminder.trim();
         saveLocal();
-        renderBanner();
+        renderReminder();
+        renderSlider();
         renderProducts();
       } catch (e) {}
     }
 
-    async function syncFirebaseUp() {
+    async function syncUp() {
       try {
         await fetch(`${FB_URL}/radwanStore.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ products: state.products, banner: state.banner, updatedAt: Date.now() })
+          body: JSON.stringify({
+            slides: state.slides,
+            products: state.products,
+            reminder: state.reminder,
+            updatedAt: Date.now()
+          })
         });
       } catch (e) {}
     }
 
-    function renderBanner() {
-      document.getElementById("promoTag").textContent = state.banner.tag || DEFAULT_BANNER.tag;
-      document.getElementById("promoTitle").textContent = state.banner.title || DEFAULT_BANNER.title;
-      document.getElementById("promoDesc").textContent = state.banner.desc || DEFAULT_BANNER.desc;
-      document.getElementById("promoBadge").textContent = state.banner.badge || DEFAULT_BANNER.badge;
+    function renderReminder() {
+      document.getElementById("dailyReminderBar").textContent = state.reminder || "هل صليت على النبي اليوم؟ ﷺ";
     }
+
+    function renderSlider() {
+      const container = document.getElementById("slidesContainer");
+      const dots = document.getElementById("sliderDots");
+      if (!state.slides.length) state.slides = DEFAULT_SLIDES;
+      if (state.slideIdx >= state.slides.length) state.slideIdx = 0;
+
+      container.innerHTML = state.slides.map((s, i) => `
+        <div class="slide ${i === state.slideIdx ? "active" : ""}">
+          ${s.img ? `<img class="slide-bg-img" src="${s.img}" alt="${s.title || ""}" />` : ""}
+          <div class="slide-overlay">
+            <div class="slide-title">${s.title || "عروض الصيدلية"}</div>
+            <div class="slide-sub">${s.sub || ""}</div>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = state.slides.map((_, i) => `
+        <button class="dot ${i === state.slideIdx ? "active" : ""}" onclick="goSlide(${i})"></button>
+      `).join("");
+    }
+
+    function goSlide(i) {
+      state.slideIdx = i;
+      renderSlider();
+    }
+
+    setInterval(() => {
+      if (state.slides.length > 1) {
+        state.slideIdx = (state.slideIdx + 1) % state.slides.length;
+        renderSlider();
+      }
+    }, 3600);
 
     function renderCategories() {
       const grid = document.getElementById("categoriesGrid");
@@ -495,9 +539,8 @@
         opt.value = c.id;
         opt.textContent = c.name;
         sel.appendChild(opt);
-        const active = state.activeCat === c.id ? "active" : "";
         return `
-          <div class="cat-card ${active}" onclick="filterCategory('${c.id}')">
+          <div class="cat-card ${state.activeCat === c.id ? "active" : ""}" onclick="filterCategory('${c.id}')">
             <div class="cat-icon">${c.icon}</div>
             <div class="cat-name">${c.name}</div>
           </div>
@@ -513,109 +556,71 @@
 
     function renderProducts() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = state.products.filter(p => {
-        const matchCat = state.activeCat === "all" || p.cat === state.activeCat;
-        const matchQ = !q ||
-          (p.name || "").toLowerCase().includes(q) ||
-          (p.brand || "").toLowerCase().includes(q) ||
-          (p.desc || "").toLowerCase().includes(q);
-        return matchCat && matchQ;
+      const list = state.products.filter(p => {
+        const okCat = state.activeCat === "all" || p.cat === state.activeCat;
+        const okQ = !q || (p.name || "").toLowerCase().includes(q);
+        return okCat && okQ;
       });
 
-      const catObj = CATEGORIES.find(c => c.id === state.activeCat);
+      const cObj = CATEGORIES.find(x => x.id === state.activeCat);
       document.getElementById("productsHeading").textContent =
-        state.activeCat === "all" ? "جميع المستحضرات" : `قسم: ${catObj ? catObj.name : ""}`;
-      document.getElementById("productsCountText").textContent = `${filtered.length} منتج`;
+        state.activeCat === "all" ? "جميع المستحضرات" : `قسم: ${cObj ? cObj.name : ""}`;
+      document.getElementById("productsCountText").textContent = `${list.length} منتج`;
 
-      const grid = document.getElementById("productsGrid");
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted)">لا توجد مستحضرات مطابقة للبحث</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
+      document.getElementById("productsGrid").innerHTML = list.map(p => `
         <article class="prod-card">
           ${p.offer ? `<span class="offer-badge">${p.offer}</span>` : ""}
-          <div class="prod-img-wrap" onclick="openDetail('${p.id}')">
-            <img src="${p.img || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=70"}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=70'" />
+          <div class="prod-img-wrap">
+            <img src="${p.img || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=70"}" alt="${p.name}" />
           </div>
-          <div>
-            <div class="prod-brand">${p.brand || "صيدلية رضوان"}</div>
-            <div class="prod-name" onclick="openDetail('${p.id}')">${p.name}</div>
-          </div>
-          <div class="prod-price-row">
-            <span class="prod-price">${Number(p.price || 0).toFixed(2)} ج.م</span>
-            ${Number(p.oldPrice || 0) > Number(p.price || 0) ? `<span class="prod-old">${Number(p.oldPrice).toFixed(2)}</span>` : ""}
-          </div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-price">${Number(p.price || 0).toFixed(2)} ج.م</div>
           <button class="btn-add" onclick="addToCart('${p.id}')">إضافة إلى السلة</button>
         </article>
       `).join("");
     }
 
-    function openDetail(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("detailTitle").textContent = p.name;
-      document.getElementById("detailBody").innerHTML = `
-        <div style="text-align:center;margin-bottom:12px">
-          <img src="${p.img || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=70"}" style="max-height:200px;max-width:100%;border-radius:12px;object-fit:contain" />
-        </div>
-        <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px">الماركة: ${p.brand || "صيدلية رضوان"}</div>
-        <div style="font-size:18px;font-weight:900;color:var(--primary);margin-bottom:10px">${Number(p.price || 0).toFixed(2)} ج.م</div>
-        <p style="font-size:13px;line-height:1.6;color:var(--text);margin-bottom:14px">${p.desc || "مستحضر متوفر في صيدلية د. محمد فتحي رضوان."}</p>
-        <button class="btn-add" style="padding:11px;font-size:13.5px" onclick="addToCart('${p.id}');closeModal('detailModal')">إضافة إلى السلة</button>
-      `;
-      openModal("detailModal");
-    }
-
     function addToCart(id) {
       const p = state.products.find(x => x.id === id);
       if (!p) return;
-      const found = state.cart.find(x => x.id === id);
-      if (found) found.qty += 1;
+      const item = state.cart.find(x => x.id === id);
+      if (item) item.qty += 1;
       else state.cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1 });
       saveLocal();
       updateCartUI();
-      alert("تمت إضافة المستحضر إلى السلة");
     }
 
-    function changeQty(id, delta) {
+    function changeQty(id, d) {
       const idx = state.cart.findIndex(x => x.id === id);
       if (idx === -1) return;
-      state.cart[idx].qty += delta;
+      state.cart[idx].qty += d;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
       saveLocal();
       updateCartUI();
-      renderCartModal();
     }
 
     function updateCartUI() {
-      const totalItems = state.cart.reduce((s, x) => s + x.qty, 0);
-      document.getElementById("cartCount").textContent = totalItems;
-      renderCartModal();
-    }
-
-    function renderCartModal() {
+      document.getElementById("cartCount").textContent = state.cart.reduce((s, x) => s + x.qty, 0);
       const box = document.getElementById("cartItemsContainer");
-      if (state.cart.length === 0) {
-        box.innerHTML = `<div style="text-align:center;padding:18px;color:var(--muted)">السلة فارغة حالياً</div>`;
+      if (!state.cart.length) {
+        box.innerHTML = `<div style="text-align:center;padding:16px;color:var(--muted)">السلة فارغة</div>`;
         document.getElementById("cartTotalText").textContent = "0.00 ج.م";
         return;
       }
       let sum = 0;
-      box.innerHTML = state.cart.map(item => {
-        const lineTotal = item.price * item.qty;
-        sum += lineTotal;
+      box.innerHTML = state.cart.map(it => {
+        const line = it.price * it.qty;
+        sum += line;
         return `
           <div class="cart-item">
             <div>
-              <div style="font-size:13px;font-weight:800">${item.name}</div>
-              <div style="font-size:11.5px;color:var(--muted)">${lineTotal.toFixed(2)} ج.م</div>
+              <div style="font-size:13px;font-weight:800">${it.name}</div>
+              <div style="font-size:11.5px;color:var(--muted)">${line.toFixed(2)} ج.م</div>
             </div>
             <div class="qty-box">
-              <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-              <span style="font-weight:800">${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+              <button class="qty-btn" onclick="changeQty('${it.id}', -1)">-</button>
+              <span style="font-weight:800">${it.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${it.id}', 1)">+</button>
             </div>
           </div>
         `;
@@ -623,120 +628,156 @@
       document.getElementById("cartTotalText").textContent = `${sum.toFixed(2)} ج.م`;
     }
 
-    async function submitOrder() {
-      if (state.cart.length === 0) {
-        alert("أضف منتجات للسلة أولاً");
-        return;
-      }
+    function submitOrder() {
+      if (!state.cart.length) return;
       const method = document.getElementById("deliveryMethod").value;
       const addr = document.getElementById("customerAddress").value.trim();
-      const note = document.getElementById("orderNote").value.trim();
-      const pay = document.getElementById("paymentMethod").value;
       const total = state.cart.reduce((s, x) => s + x.price * x.qty, 0);
-
       const lines = state.cart.map(x => `• ${x.name} × ${x.qty} (${(x.price * x.qty).toFixed(2)} ج.م)`).join("\n");
-      const msg =
-        `طلب جديد - صيدلية د. محمد فتحي رضوان\n` +
-        `----------------------------\n` +
-        `${lines}\n` +
-        `----------------------------\n` +
-        `الإجمالي: ${total.toFixed(2)} ج.م\n` +
-        `الاستلام: ${method}\n` +
-        `الدفع: ${pay}\n` +
-        `العنوان/التليفون: ${addr || "غير محدد"}\n` +
-        `ملاحظات: ${note || "لا يوجد"}`;
-
-      try {
-        await fetch(`${FB_URL}/orders.json`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items: state.cart, total, method, addr, note, pay, createdAt: Date.now() })
-        });
-      } catch (e) {}
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.location.href = waUrl;
-    }
-
-    function sendRx() {
-      const rx = document.getElementById("rxText").value.trim();
-      const contact = document.getElementById("rxContact").value.trim();
-      if (!rx) {
-        alert("اكتب تفاصيل الروشتة أو الطلب أولاً");
-        return;
-      }
-      const msg = `طلب روشتة / مستحضرات - صيدلية د. محمد فتحي رضوان\n\n${rx}\n\nبيانات التواصل: ${contact || "غير مذكور"}`;
+      const msg = `طلب جديد - صيدلية د. محمد فتحي رضوان\n${lines}\nالإجمالي: ${total.toFixed(2)} ج.م\nالاستلام: ${method}\nالعنوان/التليفون: ${addr || "غير محدد"}`;
       window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
-    function openAdminAuth() {
-      if (!state.adminUnlocked) {
-        const pass = prompt("أدخل كلمة مرور الإدارة:");
-        if (pass !== "eltorky") {
-          alert("كلمة المرور غير صحيحة");
-          return;
-        }
-        state.adminUnlocked = true;
+    function onRxImageSelected(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      state.rxImageName = f.name || "روشتة.jpg";
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("rxPreviewImg").src = reader.result;
+        document.getElementById("rxPreviewBox").style.display = "block";
+      };
+      reader.readAsDataURL(f);
+    }
+
+    function sendRx() {
+      const txt = document.getElementById("rxText").value.trim();
+      const contact = document.getElementById("rxContact").value.trim();
+      const imgNote = state.rxImageName ? `\nتم التقاط/اختيار صورة روشتة: ${state.rxImageName} (يرجى إرفاقها في المحادثة)` : "";
+      const msg = `طلب روشتة / مستحضرات - صيدلية د. محمد فتحي رضوان\n${txt || "مرفق صورة روشتة"}${imgNote}\nالتواصل/العنوان: ${contact || "غير محدد"}`;
+      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openPasswordModal() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("passErrorMsg").textContent = "";
+      openModal("passModal");
+    }
+
+    function verifyAdminPass() {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val !== "eltorky") {
+        document.getElementById("passErrorMsg").textContent = "كلمة المرور غير صحيحة";
+        return;
       }
-      document.getElementById("admPromoTitle").value = state.banner.title || "";
-      document.getElementById("admPromoDesc").value = state.banner.desc || "";
-      document.getElementById("admPromoBadge").value = state.banner.badge || "";
-      renderAdminProducts();
+      closeModal("passModal");
+      document.getElementById("admReminderInput").value = state.reminder || "";
+      renderAdminLists();
       openModal("adminModal");
     }
 
-    function saveBannerAdmin() {
-      state.banner.title = document.getElementById("admPromoTitle").value.trim() || DEFAULT_BANNER.title;
-      state.banner.desc = document.getElementById("admPromoDesc").value.trim() || DEFAULT_BANNER.desc;
-      state.banner.badge = document.getElementById("admPromoBadge").value.trim() || DEFAULT_BANNER.badge;
+    function saveReminderAdmin() {
+      state.reminder = document.getElementById("admReminderInput").value.trim() || "هل صليت على النبي اليوم؟ ﷺ";
       saveLocal();
-      renderBanner();
-      syncFirebaseUp();
-      alert("تم حفظ البانر ومزامنته");
+      renderReminder();
+      syncUp();
+      closeModal("adminModal");
+    }
+
+    function readCompressedImage(file, maxW, cb) {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, maxW / (img.width || maxW));
+          canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    function onSlideFileSelected(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      readCompressedImage(f, 800, dataUrl => { state.pickedSlideDataUrl = dataUrl; });
+    }
+
+    function addSlideAdmin() {
+      const title = document.getElementById("admSlideTitle").value.trim() || "عرض جديد";
+      const sub = document.getElementById("admSlideSub").value.trim() || "صيدلية د. محمد فتحي رضوان";
+      const url = document.getElementById("admSlideUrl").value.trim();
+      const img = state.pickedSlideDataUrl || url || DEFAULT_SLIDES[0].img;
+      state.slides.push({ id: "s_" + Date.now(), title, sub, img });
+      state.pickedSlideDataUrl = "";
+      document.getElementById("admSlideFile").value = "";
+      document.getElementById("admSlideUrl").value = "";
+      document.getElementById("admSlideTitle").value = "";
+      document.getElementById("admSlideSub").value = "";
+      saveLocal();
+      renderSlider();
+      renderAdminLists();
+      syncUp();
+    }
+
+    function deleteSlideAdmin(id) {
+      if (state.slides.length <= 1) return;
+      state.slides = state.slides.filter(x => x.id !== id);
+      saveLocal();
+      renderSlider();
+      renderAdminLists();
+      syncUp();
+    }
+
+    function onProdFileSelected(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      readCompressedImage(f, 500, dataUrl => { state.pickedProdDataUrl = dataUrl; });
     }
 
     function addProductAdmin() {
       const name = document.getElementById("admProdName").value.trim();
-      const brand = document.getElementById("admProdBrand").value.trim() || "صيدلية رضوان";
       const cat = document.getElementById("admProdCat").value;
       const price = parseFloat(document.getElementById("admProdPrice").value || "0");
-      const img = document.getElementById("admProdImg").value.trim();
-      const desc = document.getElementById("admProdDesc").value.trim();
-      if (!name || price <= 0) {
-        alert("أدخل اسم المستحضر وسعر صحيح");
-        return;
-      }
-      state.products.unshift({
-        id: "p_" + Date.now(),
-        name, brand, cat, price, oldPrice: 0, offer: "جديد", img, desc
-      });
-      saveLocal();
-      renderProducts();
-      renderAdminProducts();
-      syncFirebaseUp();
+      const url = document.getElementById("admProdImg").value.trim();
+      const img = state.pickedProdDataUrl || url || DEFAULT_PRODUCTS[0].img;
+      if (!name || price <= 0) return;
+      state.products.unshift({ id: "p_" + Date.now(), name, cat, price, offer: "جديد", img });
+      state.pickedProdDataUrl = "";
+      document.getElementById("admProdFile").value = "";
+      document.getElementById("admProdImg").value = "";
       document.getElementById("admProdName").value = "";
       document.getElementById("admProdPrice").value = "";
-      document.getElementById("admProdDesc").value = "";
-      alert("تمت إضافة المستحضر");
+      saveLocal();
+      renderProducts();
+      renderAdminLists();
+      syncUp();
     }
 
     function deleteProductAdmin(id) {
-      if (!confirm("تأكيد حذف المستحضر؟")) return;
       state.products = state.products.filter(x => x.id !== id);
       saveLocal();
       renderProducts();
-      renderAdminProducts();
-      syncFirebaseUp();
+      renderAdminLists();
+      syncUp();
     }
 
-    function renderAdminProducts() {
-      const el = document.getElementById("adminProdList");
-      el.innerHTML = state.products.map(p => `
-        <div class="admin-list-item">
-          <div>
-            <strong>${p.name}</strong><br />
-            <span style="color:var(--muted)">${Number(p.price || 0).toFixed(2)} ج.م</span>
-          </div>
+    function renderAdminLists() {
+      document.getElementById("adminSlidesList").innerHTML = state.slides.map(s => `
+        <div class="list-row">
+          <span>${s.title}</span>
+          <button class="btn-danger" onclick="deleteSlideAdmin('${s.id}')">حذف</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminProdList").innerHTML = state.products.map(p => `
+        <div class="list-row">
+          <span>${p.name} - ${Number(p.price || 0).toFixed(2)} ج.م</span>
           <button class="btn-danger" onclick="deleteProductAdmin('${p.id}')">حذف</button>
         </div>
       `).join("");
@@ -757,11 +798,12 @@
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-    renderBanner();
+    renderReminder();
+    renderSlider();
     renderCategories();
     renderProducts();
     updateCartUI();
-    syncFirebaseDown();
+    syncDown();
   </script>
 </body>
 </html>
